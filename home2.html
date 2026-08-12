@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Interior Design Consultation Portal</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <meta name="description" content="Custom Interior & Home renovation specialists. Case studies, build timelines, and premium craftsmanship. Book a consultation today." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/dark-mode.css" />
+  <link rel="stylesheet" href="assets/css/rtl.css" />
+  <style>
+    /* Home 2 specific styles */
+    .features-alt {
+      background: var(--bg-secondary);
+      padding: var(--space-10) 0;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-3);
+    }
+    .feature-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-lg);
+      padding: var(--space-4);
+      text-align: center;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      height: 100%;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .feature-box:hover {
+      border-color: var(--color-accent);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+    .feature-box .card-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(196, 122, 44, 0.12), rgba(196, 122, 44, 0.04));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: var(--space-2);
+      color: var(--color-accent);
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+    .feature-box:hover .card-icon {
+      background: linear-gradient(135deg, var(--color-accent), #a86520);
+      color: white;
+    }
+    .feature-box img {
+      width: calc(100% + 2 * var(--space-4));
+      max-width: none;
+      margin-top: calc(-1 * var(--space-4));
+      margin-left: calc(-1 * var(--space-4));
+      margin-right: calc(-1 * var(--space-4));
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-top-left-radius: var(--border-radius-lg);
+      border-top-right-radius: var(--border-radius-lg);
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+      margin-bottom: var(--space-3);
+    }
+    .feature-box h4 {
+      color: var(--text-primary);
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: var(--space-2);
+      font-family: var(--font-heading);
+    }
+    .feature-box p {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      line-height: 1.6;
+      margin-bottom: var(--space-4);
+    }
+    .feature-box .btn {
+      margin-top: auto;
+    }
+    .card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    
+    /* Featured Case Studies Alignment Overrides */
+    .case-study-card .case-body {
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .case-study-card .case-stats {
+      margin-top: auto;
+    }
+    
+    /* Premium Materials Showcase Cards overrides */
+    .bg-secondary .grid-4 {
+      gap: var(--space-4);
+    }
+    .bg-secondary .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-lg);
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      height: 100%;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      position: relative;
+    }
+    .bg-secondary .card:hover {
+      border-color: var(--color-accent);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+    .bg-secondary .card img {
+      width: calc(100% + 2 * var(--space-4)) !important;
+      max-width: none !important;
+      margin-top: calc(-1 * var(--space-4)) !important;
+      margin-left: calc(-1 * var(--space-4)) !important;
+      margin-right: calc(-1 * var(--space-4)) !important;
+      aspect-ratio: 16 / 10 !important;
+      object-fit: cover !important;
+      border-top-left-radius: var(--border-radius-lg) !important;
+      border-top-right-radius: var(--border-radius-lg) !important;
+      border-bottom-left-radius: 0 !important;
+      border-bottom-right-radius: 0 !important;
+      margin-bottom: var(--space-3) !important;
+    }
+    .bg-secondary .card .card-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(196, 122, 44, 0.12), rgba(196, 122, 44, 0.04));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: var(--space-2);
+      color: var(--color-accent);
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+    .bg-secondary .card:hover .card-icon {
+      background: linear-gradient(135deg, var(--color-accent), #a86520);
+      color: white;
+    }
+    .bg-secondary .card h4 {
+      color: var(--text-primary);
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: var(--space-2);
+      font-family: var(--font-heading);
+    }
+    .bg-secondary .card p {
+      color: var(--text-secondary);
+      font-size: 0.825rem;
+      line-height: 1.6;
+      margin-bottom: var(--space-1);
+    }
+    .bg-secondary .card .material-features {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-2) auto var(--space-3) auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-2);
+      width: fit-content;
+    }
+    .bg-secondary .card .material-features li {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    .bg-secondary .card .material-features li i {
+      color: var(--color-accent);
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+    .bg-secondary .card .btn {
+      margin-top: auto;
+    }
+    
+    @media(max-width:640px) {
+      .bg-secondary .grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media(min-width:1440px) {
+      .features-alt .container {
+        max-width: 1400px;
+      }
+      .bg-secondary .card {
+        padding: var(--space-5);
+      }
+      .bg-secondary .card img {
+        width: calc(100% + 2 * var(--space-5)) !important;
+        margin-top: calc(-1 * var(--space-5)) !important;
+        margin-left: calc(-1 * var(--space-5)) !important;
+        margin-right: calc(-1 * var(--space-5)) !important;
+        aspect-ratio: 16 / 11 !important;
+        margin-bottom: var(--space-4) !important;
+      }
+      .bg-secondary .card h4 {
+        font-size: 1.25rem;
+        margin-bottom: var(--space-2);
+      }
+      .bg-secondary .card p {
+        font-size: 0.9rem;
+        margin-bottom: var(--space-2);
+      }
+      .feature-box {
+        padding: var(--space-5);
+      }
+      .feature-box img {
+        width: calc(100% + 2 * var(--space-5));
+        margin-top: calc(-1 * var(--space-5));
+        margin-left: calc(-1 * var(--space-5));
+        margin-right: calc(-1 * var(--space-5));
+        aspect-ratio: 16 / 11;
+        margin-bottom: var(--space-4);
+      }
+      .feature-box h4 {
+        font-size: 1.25rem;
+        margin-bottom: var(--space-3);
+      }
+      .feature-box p {
+        font-size: 0.9rem;
+        margin-bottom: var(--space-5);
+      }
+    }
+    @media(max-width:1024px) {
+      .hero2-inner { grid-template-columns: 1fr; }
+      .hero2-visual { height: 300px; margin-bottom: var(--space-4); }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero2-card-float.top-left { left: 0; }
+      .hero2-card-float.bottom-right { right: 0; }
+    }
+    @media(max-width:640px) {
+      .features-grid { grid-template-columns: 1fr; }
+    }
+    
+    /* Visibility and Layout Fixes */
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: white !important;
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.7) !important;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .features-alt .section-header h2 {
+      color: var(--text-primary) !important;
+    }
+    .features-alt .section-header p {
+      color: var(--text-secondary) !important;
+    }
+    @media (max-width: 480px) {
+      /* Compact hero stats — 2 columns to reduce height */
+      .hero .hero-stats,
+      .hero [class*="stat"] {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: var(--space-2) !important;
+        flex-wrap: unset !important;
+      }
+    }
+
+    /* Center-Line Alternating Process Timeline */
+    .timeline-center {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: var(--space-4) 0;
+    }
+    .timeline-center::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: var(--border-color);
+      transform: translateX(-50%);
+    }
+    .tc-item {
+      position: relative;
+      width: 50%;
+      padding: var(--space-3) var(--space-5);
+      margin-bottom: var(--space-4);
+      clear: both;
+    }
+    .tc-item:nth-child(odd) {
+      float: left;
+      text-align: left;
+    }
+    .tc-item:nth-child(even) {
+      float: right;
+      text-align: left;
+    }
+    .timeline-center::after {
+      content: "";
+      display: table;
+      clear: both;
+    }
+    .tc-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-lg);
+      padding: var(--space-4);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      position: relative;
+    }
+    .tc-item:hover .tc-card {
+      border-color: var(--color-accent);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+    .tc-num {
+      position: absolute;
+      top: var(--space-3);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--bg-primary);
+      border: 2px solid var(--color-accent);
+      color: var(--color-accent);
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      box-shadow: 0 0 0 8px var(--bg-primary);
+      transition: var(--transition);
+    }
+    .tc-item:hover .tc-num {
+      background: var(--color-accent);
+      color: white;
+      transform: scale(1.1);
+    }
+    .tc-item:nth-child(odd) .tc-num {
+      right: -24px;
+    }
+    .tc-item:nth-child(even) .tc-num {
+      left: -24px;
+    }
+    .tc-item h4 {
+      font-size: 1.25rem;
+      margin-bottom: var(--space-2);
+      color: var(--text-primary);
+    }
+    .tc-item p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: var(--space-2);
+      line-height: 1.6;
+    }
+    .tc-duration {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--color-accent);
+      background: rgba(176,137,104,0.1);
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+    
+    @media(max-width: 768px) {
+      .timeline-center::before {
+        left: 24px;
+      }
+      .tc-item {
+        width: 100%;
+        float: none;
+        text-align: left !important;
+        padding-left: 70px !important;
+        padding-right: 0 !important;
+      }
+      .tc-item:nth-child(odd) .tc-num,
+      .tc-item:nth-child(even) .tc-num {
+        left: 0;
+        right: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header id="header" role="banner">
+  <div class="container">
+    <div class="header-inner">
+
+      <!-- Logo -->
+      <a href="index.html" class="header-logo" aria-label="Interior Home Home">
+        <div class="logo-icon" aria-hidden="true"><i class="ri-home-smile-line"></i></div>
+        <div class="logo-text">
+          <span class="brand-name">Interior Design</span>
+          <span class="brand-sub">Consultation Portal</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="header-nav" role="navigation" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="home2.html" class="nav-link active">Home 2</a>
+                <a href="about.html" class="nav-link">About</a>
+
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="blog.html" class="nav-link">Blog</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Controls -->
+      <div class="header-controls">
+        <button class="control-btn" data-rtl-toggle aria-label="Toggle RTL">RTL</button>
+        <button class="control-btn" data-theme-toggle aria-label="Toggle dark mode"><i class="ri-moon-line"></i></button>
+        <a href="dashboard.html" class="control-btn" aria-label="Dashboard"><i class="ri-apps-2-line"></i></a>
+        <a href="login.html" class="btn btn-primary btn-sm">Login</a>
+      </div>
+
+      <!-- Hamburger (Mobile) -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobile-nav" role="navigation" aria-label="Mobile navigation">
+  <a href="index.html" class="nav-link">Home</a>
+  <a href="home2.html" class="nav-link active">Home 2</a>
+  <a href="about.html" class="nav-link">About</a>
+  <a href="services.html" class="nav-link">Services</a>
+  <a href="blog.html" class="nav-link">Blog</a>
+  <a href="contact.html" class="nav-link">Contact</a>
+  <div class="mobile-controls">
+    <button class="control-btn" data-rtl-toggle aria-label="Toggle RTL">RTL</button>
+    <button class="control-btn" data-theme-toggle aria-label="Toggle dark mode"><i class="ri-moon-line"></i></button>
+        <a href="dashboard.html" class="control-btn" aria-label="Dashboard"><i class="ri-apps-2-line"></i></a>
+  </div>
+  <div class="mobile-login-container">
+    <a href="login.html" class="btn btn-primary btn-full">Login</a>
+  </div>
+</div>
+
+<main class="page-content">
+  <!-- HERO SECTION -->
+  <section class="hero" aria-label="Hero section">
+    <div class="hero-bg" style="background-image: url('assets/images/home2_hero.png')" aria-hidden="true"></div>
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge" role="text">
+          <i class="ri-hammer-fill" aria-hidden="true"></i>
+          Expert Craftsmanship
+        </div>
+        <h1>Bespoke Builds for the <span>Modern Nomad</span></h1>
+        <p>From vintage restorations to modern off-grid masterpieces, we bring your vision to life.</p>
+        <div class="hero-cta">
+          <a href="contact.html" class="btn btn-primary btn-lg">Start Your Build</a>
+          <a href="services.html" class="btn btn-light btn-lg">View Services</a>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES ALT -->
+  <section class="features-alt" aria-labelledby="features-heading">
+    <div class="container">
+      <div class="section-header animate-on-scroll" style="margin-bottom:var(--space-6)">
+        <h2 id="features-heading">Why Choose Us</h2>
+        <div class="divider"></div>
+        <p>The details that make our builds truly exceptional.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-box animate-on-scroll animate-delay-1">
+          <img src="assets/images/home2_feat_1.png" alt="Premium Materials">
+          <h4>Premium Materials</h4>
+          <p>We source only the finest premium hardwoods, lightweight quartz, and marine-grade fabrics engineered for high durability, lightweight performance, and visual elegance in luxury spaces.</p>
+          <a href="services.html" class="btn btn-secondary btn-sm btn-full">Explore Materials</a>
+        </div>
+        <div class="feature-box animate-on-scroll animate-delay-2">
+          <img src="assets/images/home2_feat_2.png" alt="3D Design Preview">
+          <h4>3D Design Preview</h4>
+          <p>Immerse yourself in high-definition 3D renderings and comprehensive spatial planning layouts to explore and refine your layout before our master craftsmen begin the build.</p>
+          <a href="contact.html" class="btn btn-secondary btn-sm btn-full">Get 3D Design</a>
+        </div>
+        <div class="feature-box animate-on-scroll animate-delay-3">
+          <img src="assets/images/home2_feat_3.png" alt="Extended Warranty">
+          <h4>4-Year Warranty</h4>
+          <p>Enjoy complete confidence with our industry-leading comprehensive structural and build warranty coverage that ensures premium support long after you hit the road.</p>
+          <a href="about.html" class="btn btn-secondary btn-sm btn-full">Warranty Details</a>
+        </div>
+        <div class="feature-box animate-on-scroll animate-delay-4">
+          <img src="assets/images/home2_feat_4.png" alt="Off-Grid Capable">
+          <h4>Off-Grid Capable</h4>
+          <p>Go off the beaten path with advanced high-capacity lithium battery storage, high-efficiency solar panel arrays, and smart power management for complete off-grid autonomy.</p>
+          <a href="services.html" class="btn btn-secondary btn-sm btn-full">View Solar Specs</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS / TIMELINE SECTION -->
+  <section class="section process-section" id="process" aria-labelledby="process-heading">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="label">How It Works</span>
+        <h2 id="process-heading">Our Build Process</h2>
+        <div class="divider" aria-hidden="true"></div>
+        <p>A transparent, step-by-step journey from your first call to driving away in your dream Home.</p>
+      </div>
+      <div class="timeline-center">
+        <div class="tc-item animate-on-scroll">
+          <div class="tc-num">01</div>
+          <div class="tc-card">
+            <h4>Free Consultation</h4>
+            <p>We start with a free 60-minute consultation — in person or virtual — to understand your vision, lifestyle, and budget.</p>
+            <span class="tc-duration">1–2 Days</span>
+          </div>
+        </div>
+        <div class="tc-item animate-on-scroll animate-delay-1">
+          <div class="tc-num">02</div>
+          <div class="tc-card">
+            <h4>Design &amp; Planning</h4>
+            <p>Our designers create detailed floor plans, 3D renderings, and material mood boards for your approval before any work begins.</p>
+            <span class="tc-duration">1–2 Weeks</span>
+          </div>
+        </div>
+        <div class="tc-item animate-on-scroll animate-delay-2">
+          <div class="tc-num">03</div>
+          <div class="tc-card">
+            <h4>Material Sourcing</h4>
+            <p>We source all materials — custom cabinetry, upholstery, fixtures, and finishes — ensuring premium quality at every touchpoint.</p>
+            <span class="tc-duration">2–4 Weeks</span>
+          </div>
+        </div>
+        <div class="tc-item animate-on-scroll animate-delay-3">
+          <div class="tc-num">04</div>
+          <div class="tc-card">
+            <h4>Build &amp; Installation</h4>
+            <p>Our master craftsmen execute the build with meticulous attention to detail. Weekly photo updates keep you in the loop.</p>
+            <span class="tc-duration">4–12 Weeks</span>
+          </div>
+        </div>
+        <div class="tc-item animate-on-scroll animate-delay-4">
+          <div class="tc-num">05</div>
+          <div class="tc-card">
+            <h4>Quality Check &amp; Delivery</h4>
+            <p>Rigorous quality inspection followed by a final walkthrough together. Drive away in your dream Home — ready for adventure.</p>
+            <span class="tc-duration">1–2 Days</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="cases-heading">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="label">Portfolio Highlights</span>
+        <h2 id="cases-heading">Featured Case Studies</h2>
+        <div class="divider"></div>
+        <p>Deep dives into our most celebrated builds.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="case-study-card animate-on-scroll animate-delay-1">
+          <div class="case-img">
+            <img src="assets/images/home2_case_1.png" alt="The Desert Oasis">
+          </div>
+          <div class="case-header">
+            <span class="case-badge">Interior</span>
+            <h3 style="color:white;margin-top:8px">The Desert Oasis</h3>
+            <p style="color:rgba(255,255,255,0.6);font-size:0.875rem">1968 Interior Sovereign • 28 ft</p>
+          </div>
+          <div class="case-body">
+            <p style="font-size:0.875rem;margin-bottom:var(--space-2)">A stunning Southwestern-inspired full renovation featuring terracotta tones, reclaimed wood shelving, and a custom mosaic tile kitchen.</p>
+            <div class="case-stats">
+              <div class="case-stat-item"><div class="value">$48K</div><div class="label">Budget</div></div>
+              <div class="case-stat-item"><div class="value">10 wks</div><div class="label">Timeline</div></div>
+              <div class="case-stat-item"><div class="value">5★</div><div class="label">Rating</div></div>
+            </div>
+          </div>
+        </article>
+        <article class="case-study-card animate-on-scroll animate-delay-2">
+          <div class="case-img">
+            <img src="assets/images/home2_case_2.png" alt="The Penthouse">
+          </div>
+          <div class="case-header">
+            <span class="case-badge">Class A</span>
+            <h3 style="color:white;margin-top:8px">The Penthouse</h3>
+            <p style="color:rgba(255,255,255,0.6);font-size:0.875rem">40 ft Luxury home</p>
+          </div>
+          <div class="case-body">
+            <p style="font-size:0.875rem;margin-bottom:var(--space-2)">Complete luxury conversion with marble countertops, smart home automation, theatre system, and a rooftop terrace deck.</p>
+            <div class="case-stats">
+              <div class="case-stat-item"><div class="value">$115K</div><div class="label">Budget</div></div>
+              <div class="case-stat-item"><div class="value">16 wks</div><div class="label">Timeline</div></div>
+              <div class="case-stat-item"><div class="value">5★</div><div class="label">Rating</div></div>
+            </div>
+          </div>
+        </article>
+        <article class="case-study-card animate-on-scroll animate-delay-3">
+          <div class="case-img">
+            <img src="assets/images/home2_case_3.png" alt="The Minimalist">
+          </div>
+          <div class="case-header">
+            <span class="case-badge">Van Conversion</span>
+            <h3 style="color:white;margin-top:8px">The Minimalist</h3>
+            <p style="color:rgba(255,255,255,0.6);font-size:0.875rem">Sprinter Van • Class B</p>
+          </div>
+          <div class="case-body">
+            <p style="font-size:0.875rem;margin-bottom:var(--space-2)">Japanese wabi-sabi inspired design with hinoki wood accents, shoji-screen room dividers, and a 400W solar off-grid system.</p>
+            <div class="case-stats">
+              <div class="case-stat-item"><div class="value">$32K</div><div class="label">Budget</div></div>
+              <div class="case-stat-item"><div class="value">7 wks</div><div class="label">Timeline</div></div>
+              <div class="case-stat-item"><div class="value">5★</div><div class="label">Rating</div></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATERIALS SHOWCASE -->
+  <section class="section bg-secondary" aria-labelledby="materials-heading">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="label">Premium Materials</span>
+        <h2 id="materials-heading">We Source the Finest Materials</h2>
+        <div class="divider"></div>
+        <p>Every material we use is hand-selected for beauty, durability, and lightweight performance.</p>
+      </div>
+      <div class="grid grid-4">
+        <div class="card animate-on-scroll animate-delay-1">
+          <img src="assets/images/home2_mat_1.png" alt="Hardwood Flooring">
+          <h4>Hardwood</h4>
+          <p>Premium lightweight hardwoods.</p>
+          <ul class="material-features">
+            <li><i class="ri-check-line"></i> <span>Ultra-Lightweight (Marine)</span></li>
+            <li><i class="ri-check-line"></i> <span>Moisture &amp; Humidity</span></li>
+            <li><i class="ri-check-line"></i> <span>Sustainable FSC Certified</span></li>
+          </ul>
+          <a href="services.html#materials" class="btn btn-secondary btn-sm btn-full">Explore Hardwoods</a>
+        </div>
+        <div class="card animate-on-scroll animate-delay-2">
+          <img src="assets/images/home2_mat_2.png" alt="Stone & Quartz">
+          <h4>Stone &amp; Quartz</h4>
+          <p>Bespoke stone and quartz surfaces.</p>
+          <ul class="material-features">
+            <li><i class="ri-check-line"></i> <span>Honeycomb (60% Weight)</span></li>
+            <li><i class="ri-check-line"></i> <span>Non-Porous &amp; Stain</span></li>
+            <li><i class="ri-check-line"></i> <span>Seamless Custom Mitered </span></li>
+          </ul>
+          <a href="services.html#materials" class="btn btn-secondary btn-sm btn-full">View Countertops</a>
+        </div>
+        <div class="card animate-on-scroll animate-delay-3">
+          <img src="assets/images/home2_mat_3.png" alt="Custom Cabinetry">
+          <h4>Cabinetry</h4>
+          <p>Artisan-crafted space-saving cabinetry.</p>
+          <ul class="material-features">
+            <li><i class="ri-check-line"></i> <span>Premium Birch &amp; Bamboo</span></li>
+            <li><i class="ri-check-line"></i> <span>Travel-Lock Soft-Close</span></li>
+            <li><i class="ri-check-line"></i> <span>Integrated Smart Storage</span></li>
+          </ul>
+          <a href="services.html#interior" class="btn btn-secondary btn-sm btn-full">Customization</a>
+        </div>
+        <div class="card animate-on-scroll animate-delay-4">
+          <img src="assets/images/home2_mat_4.png" alt="Upholstery">
+          <h4>Upholstery</h4>
+          <p>High-performance luxury fabrics.</p>
+          <ul class="material-features">
+            <li><i class="ri-check-line"></i> <span>Pet-Friendly &amp; Stain</span></li>
+            <li><i class="ri-check-line"></i> <span>UV-Treated Fade-Proof</span></li>
+            <li><i class="ri-check-line"></i> <span>Breathable Ultra-Leather</span></li>
+          </ul>
+          <a href="services.html#interior" class="btn btn-secondary btn-sm btn-full">Select Upholstery</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container" style="position:relative;z-index:1;text-align:center">
+      <h2 style="margin-bottom:var(--space-2)">Ready to Create Your Dream Build?</h2>
+      <p style="margin-bottom:var(--space-5)">Join 350+ clients who trusted us with their dream renovation.</p>
+      <div style="display:flex;gap:var(--space-2);justify-content:center;flex-wrap:wrap">
+        <a href="contact.html" class="btn btn-primary btn-lg booking-btn"><i class="ri-calendar-line"></i> Book Consultation</a>
+        <a href="services.html" class="btn btn-primary btn-lg booking-btn"><i class=""></i> Book Services</a>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer id="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="header-logo" style="margin-bottom:var(--space-2)">
+          <div class="logo-icon" aria-hidden="true"><i class="ri-home-smile-line"></i></div>
+          <div class="logo-text">
+            <span class="brand-name">Interior Design</span>
+            <span class="brand-sub">Consultation Portal</span>
+          </div>
+        </a>
+        <p>Premium Home interior design consultation. Crafting extraordinary mobile living spaces since 2010.</p>
+        <div class="footer-social" role="list" aria-label="Social media links">
+          <a href="#" class="social-btn" aria-label="Instagram" role="listitem"><i class="ri-instagram-line" aria-hidden="true"></i></a>
+          <a href="#" class="social-btn" aria-label="Facebook" role="listitem"><i class="ri-facebook-circle-line" aria-hidden="true"></i></a>
+          <a href="#" class="social-btn" aria-label="YouTube" role="listitem"><i class="ri-youtube-line" aria-hidden="true"></i></a>
+          <a href="#" class="social-btn" aria-label="Pinterest" role="listitem"><i class="ri-pinterest-line" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <nav class="footer-links" aria-label="Services navigation">
+          <a href="services.html"><i class="ri-arrow-right-s-line" aria-hidden="true"></i> Full Renovation</a>
+          <a href="services.html"><i class="ri-arrow-right-s-line" aria-hidden="true"></i> Custom Interiors</a>
+          <a href="services.html"><i class="ri-arrow-right-s-line" aria-hidden="true"></i> Floor Plans</a>
+          <a href="services.html"><i class="ri-arrow-right-s-line" aria-hidden="true"></i> Material Sourcing</a>
+          <a href="services.html"><i class="ri-arrow-right-s-line" aria-hidden="true"></i> Solar &amp; Electrical</a>
+        </nav>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <nav class="footer-links" aria-label="Company navigation">
+          <a href="about.html"><i class="ri-arrow-right-s-line" aria-hidden="true"></i> About Us</a>
+          <a href="blog.html"><i class="ri-arrow-right-s-line" aria-hidden="true"></i> Blog</a>
+          <a href="contact.html"><i class="ri-arrow-right-s-line" aria-hidden="true"></i> Contact</a>
+          <a href="coming-soon.html"><i class="ri-arrow-right-s-line" aria-hidden="true"></i> Coming Soon</a>
+          <a href="#calculator"><i class="ri-arrow-right-s-line" aria-hidden="true"></i> Cost Calculator</a>
+        </nav>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-links">
+          <a href="tel:+18007837326"><i class="ri-phone-line" aria-hidden="true"></i> 1-800-Home-DREAM</a>
+          <a href="mailto:hello@designportal.com"><i class="ri-mail-line" aria-hidden="true"></i> hello@designportal.com</a>
+          <a href="#"><i class="ri-map-pin-line" aria-hidden="true"></i> 123 Renovation Way</a>
+          <a href="#"><i class="ri-time-line" aria-hidden="true"></i> Mon–Fri: 8am – 6pm</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Interior Design &amp; Custom Home Interiors. All rights reserved.</p>
+      <p><a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms of Service</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
+
+
+
