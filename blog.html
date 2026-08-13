@@ -38,12 +38,14 @@
       .sidebar-post { justify-content: flex-start; text-align: left; }
       .newsletter-card { display: none; }
       .merged-newsletter, .extra-tags, .desktop-hide { display: block !important; }
+      .mobile-hide { display: none !important; }
     }
     @media(max-width:480px){
       .blog-sidebar { grid-template-columns: 1fr; }
       .sidebar-card:first-child { grid-column: span 1; }
       .extra-tags { display: none !important; }
       .desktop-hide { display: block !important; }
+      .cta-banner .cta-content div { flex-direction: column; }
     }
 
     /* Masterclass CTA Responsive */
@@ -140,6 +142,15 @@
 
   <section class="section">
     <div class="container">
+      
+      <!-- Mobile/Tablet Search -->
+      <div class="sidebar-card desktop-hide" style="margin-bottom:var(--space-6);">
+        <h4>Search</h4>
+        <div style="display:flex;gap:8px;margin-top:var(--space-2)">
+          <input type="search" placeholder="Search articles..." class="form-control" style="flex:1" aria-label="Search blog" />
+          <button class="btn btn-primary btn-sm" aria-label="Search"><i class="ri-search-line"></i></button>
+        </div>
+      </div>
 
       <!-- Filter Buttons -->
       <div class="blog-filter" role="group" aria-label="Filter blog posts">
@@ -259,7 +270,7 @@
         <!-- Sidebar -->
         <aside class="blog-sidebar" aria-label="Blog sidebar">
           <!-- Search -->
-          <div class="sidebar-card">
+          <div class="sidebar-card mobile-hide">
             <h4>Search</h4>
             <div style="display:flex;gap:8px;margin-top:var(--space-2)">
               <input type="search" placeholder="Search articles..." class="form-control" style="flex:1" aria-label="Search blog" />
@@ -409,7 +420,7 @@
   </section>
 
   <!-- MASTERCLASS CTA -->
-  <section class="section" style="padding-top:var(--space-2)">
+  <section class="section">
     <div class="container">
       <div class="cta-banner" style="background:var(--color-primary);border-radius:var(--border-radius-lg);padding:var(--space-6);display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5);align-items:center;">
         <div class="cta-content">

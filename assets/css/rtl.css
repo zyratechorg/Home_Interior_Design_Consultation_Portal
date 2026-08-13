@@ -131,6 +131,16 @@
   
 }
 
+[dir="rtl"] .pass-toggle input {
+  padding-right: 16px;
+  padding-left: 48px;
+}
+
+[dir="rtl"] .pass-toggle button {
+  right: auto;
+  left: 14px;
+}
+
 [dir="rtl"] .newsletter-form {
   
 }
