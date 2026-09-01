@@ -1,3 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#B08968">
-    <path d="M21 20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V9.48907C3 9.18048 3.14247 8.88917 3.38606 8.69972L11.3861 2.47749C11.7472 2.19663 12.2528 2.19663 12.6139 2.47749L20.6139 8.69972C20.8575 8.88917 21 9.18048 21 9.48907V20ZM19 19V9.97815L12 4.53371L5 9.97815V19H19ZM7.5 13H16.5C16.5 15.4853 14.4853 17.5 12 17.5C9.51472 17.5 7.5 15.4853 7.5 13Z"></path>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E5C186" />
+      <stop offset="50%" stop-color="#B08968" />
+      <stop offset="100%" stop-color="#7A5535" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Art Deco Geometric Lotus / Transformation Symbol -->
+  <g fill="none" stroke="url(#gold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Center Peak (Architecture / Elevation) -->
+    <path d="M50 85 Q25 50 50 15 Q75 50 50 85 Z" />
+    
+    <!-- Mid Petals (Balance / Space) -->
+    <path d="M50 85 Q15 65 25 35 Q45 40 50 85 Z" />
+    <path d="M50 85 Q85 65 75 35 Q55 40 50 85 Z" />
+    
+    <!-- Outer Petals (Foundation) -->
+    <path d="M50 85 Q5 75 10 55 Q35 60 50 85 Z" />
+    <path d="M50 85 Q95 75 90 55 Q65 60 50 85 Z" />
+    
+    <!-- Inner architectural diamond accent -->
+    <polygon points="50,45 58,60 50,75 42,60" />
+    
+  </g>
+  
+  <!-- Base Anchor -->
+  <circle cx="50" cy="85" r="3" fill="url(#gold)" />
 </svg>

@@ -84,6 +84,7 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: hidden;
 }
 
 body {
@@ -408,16 +409,18 @@ p {
 }
 
 .logo-icon {
-  width: 44px;
-  height: 44px;
-  background: linear-gradient(135deg, var(--color-accent), #a86520);
-  border-radius: 10px;
+  width: 56px;
+  height: 56px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
-  font-size: 1.25rem;
   flex-shrink: 0;
+}
+
+.logo-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .logo-text {
@@ -2724,7 +2727,8 @@ input[type="range"]::-webkit-slider-thumb {
 
   .grid-3>.pricing-card:nth-child(3),
   .grid-3>.case-study-card:nth-child(3),
-  .grid-3>.testimonial-card:nth-child(3) {
+  .grid-3>.testimonial-card:nth-child(3),
+  .grid-3>.card:nth-child(3) {
     grid-column: 1 / -1;
     justify-self: center;
     width: calc(50% - var(--space-3) / 2);
@@ -3069,7 +3073,8 @@ input[type="range"]::-webkit-slider-thumb {
 
   .grid-3>.pricing-card:nth-child(3),
   .grid-3>.case-study-card:nth-child(3),
-  .grid-3>.testimonial-card:nth-child(3) {
+  .grid-3>.testimonial-card:nth-child(3),
+  .grid-3>.card:nth-child(3) {
     width: 100%;
   }
 }
